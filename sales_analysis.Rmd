@@ -1,0 +1,358 @@
+---
+title: "Retail Sales Analysis Documentation"
+subtitle: "CA-BDA400 Assignment 1 - R Markdown Documentation"
+author: "Tarik S.Sous"
+date: "2026-11-26"
+output:
+  html_document:
+    toc: true
+    toc_depth: 2
+    toc_float: true
+    number_sections: true
+    theme: flatly
+    highlight: tango
+---
+
+> **AI Assistance Declaration:** I used ChatGPT for synthetic dataset generation, R code drafting, spreadsheet formula drafting, and project guidance. I used NotebookLM for README and R Markdown documentation design, refinement, and critique. Prompts used: See AI_Prompts_Appendix.md (pending completion). I verified outputs using RStudio execution and independent Google Sheets calculations. All final calculations are done by myself [pending student confirmation]. I am responsible for the accuracy and originality of this work.
+
+---
+
+# Purpose
+
+## Project Overview
+
+This academic project analyzes synthetic retail sales transactions to evaluate overall sales performance, revenue distribution across products and categories, and product sales volume.
+
+This R Markdown document provides structured and reproducible documentation for the analytical script `scripts/sales_analysis.R` within the `markdown-buddy-tarik` repository.
+
+## Project Objectives
+
+- Import, prepare, and validate retail sales data.
+- Calculate transaction revenue and summary metrics.
+- Analyze revenue by product and category.
+- Identify the best-selling product by quantity.
+- Generate analytical output files and a revenue visualization.
+- Independently verify analytical results using Google Sheets.
+
+## Technical Environment
+
+| Component | Description |
+|---|---|
+| R | Version 4.6.2 |
+| RStudio | Desktop development environment |
+| Base R | Data processing and analysis |
+| rmarkdown | R Markdown document compilation |
+| Google Sheets | Independent numerical verification |
+| GitHub | Repository hosting and documentation |
+
+All execution commands assume that the working directory is the project root.
+
+---
+
+# Inputs
+
+## Dataset Description
+
+The analysis uses the synthetic dataset located at:
+
+`data/retail_sales.csv`
+
+The dataset contains:
+
+- 20 synthetic transactions.
+- Eight distinct products.
+- Three product categories.
+- Six original variables.
+
+The three product categories are Electronics, Accessories, and Furniture.
+
+## Dataset Schema
+
+| Variable | Data Type | Description |
+|---|---|---|
+| TransactionID | Integer | Unique transaction identifier, 1001–1020 |
+| Date | Character / Date | Transaction date |
+| Product | Character | Product name |
+| Category | Character | Product category |
+| Quantity | Integer | Number of units sold |
+| UnitPrice | Numeric | Price per unit |
+
+The Date variable is converted to the Date data type during preparation.
+
+Monetary values are expressed in unspecified currency units.
+
+## Data Privacy
+
+All transaction records are synthetic and were created for academic demonstration. The dataset contains no personal or confidential customer information.
+
+## Illustrative R Code
+
+The following non-executable code block demonstrates Base R syntax for importing and inspecting a dataset.
+
+```r
+sales <- read.csv("data/retail_sales.csv")
+
+dim(sales)
+str(sales)
+head(sales)
+```
+
+---
+
+# Analytical Methodology
+
+## Analysis Script and Documentation
+
+The project separates analytical execution from documentation:
+
+- `scripts/sales_analysis.R` contains the analytical operations.
+- `sales_analysis.Rmd` documents the methodology, inputs, outputs, and verification procedures.
+
+## Execute the Analysis Script
+
+The following executable R Markdown chunk runs the existing analysis script during document compilation.
+
+```{r execute-analysis}
+source("scripts/sales_analysis.R")
+```
+
+## Analytical Workflow
+
+The original R script performs the following operations:
+
+1. Import the original dataset.
+2. Convert the Date variable.
+3. Validate missing values, duplicate transaction identifiers, and positive quantities and prices.
+4. Calculate transaction revenue.
+5. Calculate summary performance indicators.
+6. Aggregate revenue by product and category.
+7. Aggregate quantities by product.
+8. Identify the best-selling product by quantity.
+9. Generate the revenue bar chart.
+10. Export analytical results.
+
+## Transaction Revenue Formula
+
+Transaction revenue is calculated as:
+
+$$
+Revenue = Quantity \times UnitPrice
+$$
+
+The following non-executable example illustrates the calculation syntax used in the original script.
+
+```r
+sales$Revenue <- sales$Quantity * sales$UnitPrice
+```
+
+## Aggregation Example
+
+The following non-executable code example illustrates revenue aggregation by category.
+
+```r
+category_revenue <- aggregate(
+  Revenue ~ Category,
+  data = sales,
+  FUN = sum
+)
+```
+
+---
+
+# Outputs and Results
+
+## Summary Metrics
+
+| Metric | Verified Result |
+|---|---:|
+| Total Revenue | 9,665 |
+| Total Units Sold | 78 |
+| Average Transaction Value | 483.25 |
+| Transaction Count | 20 |
+
+The first three metrics were calculated by the original R script. The transaction count was verified through dataset inspection and Google Sheets.
+
+## Revenue by Category
+
+| Category | Revenue |
+|---|---:|
+| Accessories | 900 |
+| Electronics | 6,695 |
+| Furniture | 2,070 |
+| Total | 9,665 |
+
+## Product-Level Results
+
+| Product | Revenue | Quantity Sold |
+|---|---:|---:|
+| Desk | 1,320 | 6 |
+| Headphones | 720 | 12 |
+| Keyboard | 315 | 9 |
+| Laptop | 4,500 | 6 |
+| Monitor | 1,620 | 9 |
+| Mouse | 260 | 13 |
+| Office Chair | 750 | 5 |
+| USB Cable | 180 | 18 |
+
+## Best-Selling Product
+
+USB Cable was identified as the best-selling product by quantity.
+
+- Product: USB Cable
+- Quantity sold: 18 units
+- Associated revenue: 180
+- Category: Accessories
+
+## Revenue Visualization
+
+The following chart illustrates revenue distribution across the three product categories.
+
+![Revenue by Product Category](output/revenue_by_category.png)
+
+## Generated Output Files
+
+| File | Description |
+|---|---|
+| processed_sales.csv | Dataset including calculated transaction revenue |
+| product_revenue.csv | Revenue aggregated by product |
+| category_revenue.csv | Revenue aggregated by category |
+| best_selling_product.csv | Best-selling product by quantity |
+| revenue_by_category.png | Category revenue bar chart |
+
+All generated files are stored in the `output/` directory.
+
+---
+
+# Reproducibility and Verification
+
+## RStudio Execution
+
+The original analytical script was successfully executed in RStudio, generating all five expected output files.
+
+## Google Sheets Cross-Verification
+
+The original dataset was independently imported into Google Sheets.
+
+The following formulas were used to reproduce the analytical results:
+
+| Calculation | Spreadsheet Formula |
+|---|---|
+| Transaction Revenue | Multiplication |
+| Total Revenue | SUM |
+| Total Units Sold | SUM |
+| Average Transaction Value | AVERAGE |
+| Transaction Count | COUNTA |
+| Grouped Revenue | SUMIF |
+| Grouped Quantity | SUMIF |
+
+## Verification Results
+
+The independent spreadsheet calculations confirmed that:
+
+- Total revenue matched the R results.
+- Total units sold matched the R results.
+- Average transaction value matched the R results.
+- Transaction count matched the original dataset dimensions.
+- All three category revenue totals matched.
+- All eight product revenue totals matched.
+- All eight product quantity totals matched.
+- The best-selling product matched.
+
+## Verification Protocol Comparison
+
+The instructor's prescribed verification protocol identifies Google Sheets as the primary calculation environment, followed by an independent cross-check and a peer or self spot-check.
+
+In this project, R was executed first and Google Sheets was subsequently used for independent numerical verification.
+
+This difference in execution sequence is disclosed for transparency.
+
+## Manual Spot-Check
+
+Three transactions were selected to represent all three product categories.
+
+| Transaction ID | Product | Spot-Check Revenue | Google Sheets Revenue | Status |
+|---|---|---:|---:|---|
+| 1001 | Laptop | 1500 | 1500 | Match |
+| 1006 | Office Chair | 450 | 450 | Match |
+| 1015 | USB Cable | 100 | 100 | Match |
+
+All three spot-check results were reviewed and confirmed by the student following AI-assisted verification.
+
+## R Markdown Rendering
+
+The R Markdown document was successfully knitted to HTML in RStudio.
+
+Visual and technical inspection confirmed:
+
+- Correct document metadata and heading hierarchy.
+- Functional floating table of contents.
+- Successful execution of the original R script.
+- Correct syntax highlighting.
+- Accurate analytical outputs.
+- Correct Markdown table rendering.
+- Successful revenue chart rendering.
+
+No compilation errors or numerical discrepancies were identified during these checks.
+
+---
+
+# AI Assistance Disclosure
+
+## ChatGPT
+
+ChatGPT contributed to:
+
+- Synthetic dataset generation.
+- R analysis script drafting.
+- Google Sheets formula drafting.
+- Project workflow guidance.
+- Review and correction of AI-generated documentation.
+
+## NotebookLM
+
+NotebookLM contributed to:
+
+- README structure development.
+- Markdown documentation drafting.
+- R Markdown structure development.
+- Heading hierarchy and formatting.
+- Documentation refinement.
+- Syntax critique and validation.
+
+## R Markdown Prompting Workflow
+
+The R Markdown documentation was developed through three structured prompting stages.
+
+### Prompt 07 - Seed
+
+"Here's my R script description. Suggest Markdown formatting and code block examples."
+
+### Prompt 08 - Refinement
+
+"Add syntax highlighting and improve section organization (e.g., # Purpose, ## Inputs, ## Outputs)."
+
+### Prompt 09 - Critique and Validation
+
+"Is the Markdown consistent with RMarkdown best practices?"
+
+The complete prompts, key AI responses, usage dates, tool versions, and refinement details will be documented in `AI_Prompts_Appendix.md`.
+
+## Human Verification and Responsibility
+
+The student executed the analytical script, performed independent spreadsheet calculations, inspected generated output files, and reviewed AI-assisted documentation.
+
+AI-generated factual inaccuracies and technical inconsistencies were identified during successive review stages.
+
+AI assistance included analytical code and spreadsheet formula drafting. Numerical results were produced through execution in RStudio and Google Sheets.
+
+Final confirmation of the AI Assistance Declaration remains the student's responsibility.
+
+---
+
+# Project Repository
+
+The project repository is available at:
+
+[markdown-buddy-tarik](https://github.com/smashersous/markdown-buddy-tarik)
+
+The project is released under the MIT License.
